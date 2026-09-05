@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" pannable="true" hbarPolicy="NEVER" stylesheets="@../css/app-theme.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.medicalcert.app.controller.AdminDashboardController">
+    <content>
+    <VBox spacing="12.0" styleClass="app-root">
+        <padding>
+            <Insets top="14.0" right="14.0" bottom="14.0" left="14.0"/>
+        </padding>
+
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Label text="Admin Dashboard" styleClass="title-label"/>
+        <Button text="Refresh" onAction="#handleRefresh" styleClass="secondary-button"/>
+        <Button text="Logout" onAction="#handleLogout" styleClass="secondary-button"/>
+    </HBox>
+
+    <Label text="Add Doctor (Default password = 123)" styleClass="section-label"/>
+    <GridPane hgap="10.0" vgap="8.0" styleClass="card-surface">
+        <Label text="Doctor ID" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="doctorIdField" promptText="Next sequential doctor ID" editable="false" focusTraversable="false" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Doctor Name" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="doctorNameField" promptText="Enter doctor name" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Department" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="departmentField" promptText="Enter department" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Button text="Add Doctor" onAction="#handleAddDoctor" styleClass="primary-button" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="All Doctors" styleClass="section-label"/>
+    <TableView fx:id="doctorTable" prefHeight="180.0" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="doctorIdColumn" text="Doctor ID" prefWidth="120.0"/>
+            <TableColumn fx:id="doctorNameColumn" text="Doctor Name" prefWidth="260.0"/>
+            <TableColumn fx:id="doctorDepartmentColumn" text="Department" prefWidth="220.0"/>
+        </columns>
+    </TableView>
+
+    <Label text="Patients Added By Doctors" styleClass="section-label"/>
+    <TableView fx:id="patientByDoctorTable" prefHeight="220.0" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="patientIdColumn" text="Patient ID" prefWidth="100.0"/>
+            <TableColumn fx:id="patientNameColumn" text="Patient Name" prefWidth="220.0"/>
+            <TableColumn fx:id="patientGenderColumn" text="Gender" prefWidth="100.0"/>
+            <TableColumn fx:id="patientAgeColumn" text="Age" prefWidth="80.0"/>
+            <TableColumn fx:id="assignedDoctorColumn" text="Added By Doctor" prefWidth="270.0"/>
+        </columns>
+    </TableView>
+    </VBox>
+    </content>
+</ScrollPane>

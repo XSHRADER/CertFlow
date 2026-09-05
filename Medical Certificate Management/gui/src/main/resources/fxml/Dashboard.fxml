@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.medicalcert.app.controller.DashboardController">
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+    </padding>
+
+    <Label text="Issue Medical Certificate" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="12.0" vgap="10.0">
+        <Label text="Patient Name" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="patientNameField" promptText="Enter patient name" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Age" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="ageField" promptText="Enter age" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Gender" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="genderComboBox" promptText="Select gender" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Diagnosis" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextArea fx:id="diagnosisArea" promptText="Enter diagnosis" prefRowCount="3" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Leave Days" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <TextField fx:id="leaveDaysField" promptText="Enter leave days" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+
+    <Button text="Generate Certificate" onAction="#handleGenerateCertificate" prefWidth="180.0"/>
+</VBox>

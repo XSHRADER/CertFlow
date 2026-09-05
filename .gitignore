@@ -1,0 +1,22 @@
+# SECRETS -- never commit
+**/db_cloud_cred/
+**/.env
+*.env
+
+# Maven build output
+target/
+**/target/
+
+# Java
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

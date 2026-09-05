@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="12.0" stylesheets="@../css/app-theme.css" styleClass="app-root"
+    xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.medicalcert.app.controller.DoctorLoginController">
+    <padding>
+        <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
+    </padding>
+
+    <Label text="Doctor Login" styleClass="title-label"/>
+    <TextField fx:id="doctorIdField" promptText="Doctor ID" maxWidth="320.0" styleClass="form-field"/>
+    <PasswordField fx:id="passwordField" promptText="Password (123)" maxWidth="320.0" styleClass="form-field"/>
+
+    <HBox alignment="CENTER" spacing="10.0">
+        <Button text="Back" onAction="#goBack" prefWidth="130.0" styleClass="secondary-button"/>
+        <Button text="Login" onAction="#handleDoctorLogin" prefWidth="130.0" styleClass="primary-button"/>
+    </HBox>
+</VBox>

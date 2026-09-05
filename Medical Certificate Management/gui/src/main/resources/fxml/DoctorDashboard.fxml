@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" pannable="true" hbarPolicy="NEVER" stylesheets="@../css/app-theme.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.medicalcert.app.controller.DoctorDashboardController">
+    <content>
+    <VBox spacing="14.0" styleClass="app-root">
+        <padding>
+            <Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/>
+        </padding>
+
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Label text="Doctor Dashboard" styleClass="title-label"/>
+        <Button text="Logout" onAction="#handleLogout" styleClass="secondary-button"/>
+    </HBox>
+
+    <Label text="Add New Patient (Password fixed as 123)" styleClass="section-label"/>
+    <GridPane hgap="10.0" vgap="8.0" styleClass="card-surface">
+        <Label text="Patient ID" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="newPatientIdField" promptText="Next sequential patient ID" editable="false" focusTraversable="false" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Name" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="newPatientNameField" promptText="Patient name" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Age" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="newPatientAgeField" promptText="Age" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Gender" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="newPatientGenderCombo" promptText="Select gender" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Button text="Add Patient" onAction="#handleAddPatient" styleClass="primary-button" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="Generate Medical Certificate for Existing Patient" styleClass="section-label"/>
+    <GridPane hgap="10.0" vgap="8.0" styleClass="card-surface">
+        <Label text="Patient (ID - Name)" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="patientSelectorCombo" promptText="Select existing patient" prefWidth="300.0"
+                  styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Button text="Refresh" onAction="#handleRefreshPatients" styleClass="secondary-button" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+
+        <Label text="Diagnosis" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextArea fx:id="diagnosisArea" prefRowCount="3" promptText="Diagnosis details" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Leave Days" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="leaveDaysField" promptText="Number of leave days" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Button text="Generate Certificate" onAction="#handleGenerateCertificate" styleClass="primary-button" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+    </VBox>
+    </content>
+</ScrollPane>
