@@ -1,0 +1,38 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: temurin
+          cache: maven
+
+      # Compile only. The app needs a MySQL instance and credentials from
+      # gui/.env at runtime, neither of which belongs in CI -- this proves the
+      # sources build, which is what a pull request can actually break.
+      - name: Compile
+        working-directory: "Medical Certificate Management"
+        run: mvn -B -f gui/pom.xml -DskipTests compile
+
+      # Fails the build if credentials are ever committed again.
+      - name: Check no credentials are tracked
+        run: |
+          if git ls-files | grep -Ei '(^|/)\.env$|db_cloud_cred/|\.pem$|id_rsa'; then
+            echo "::error::Credential file is tracked by git"
+            exit 1
+          fi
+          echo "No credential files tracked."

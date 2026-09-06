@@ -1,5 +1,7 @@
 # Medical Certificate Management System
 
+[![build](https://github.com/XSHRADER/CertFlow/actions/workflows/build.yml/badge.svg)](https://github.com/XSHRADER/CertFlow/actions/workflows/build.yml)
+
 A JavaFX desktop application for issuing and tracking medical certificates,
 backed by a cloud-hosted MySQL database. Three roles — patient, doctor and
 administrator — each get their own login and dashboard.

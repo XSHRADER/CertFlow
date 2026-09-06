@@ -12,7 +12,7 @@ Desktop application built with JavaFX + Maven + JDBC + MySQL (Railway).
 ## Project Structure
 - `gui/` JavaFX application (main runnable module)
 - `db/` SQL schema and sample seed scripts
-- `db_cloud_cred/Railway_cred.txt` Railway database credentials reference
+- `db_cloud_cred/` local-only credentials scratch space (gitignored, never committed)
 
 ## New Machine Setup (Windows)
 Follow these steps in order.
@@ -54,7 +54,7 @@ DB_PASSWORD=<password>
 ```
 
 Important:
-- Refer to `db_cloud_cred/Railway_cred.txt` for Railway host, port, username, and password.
+- Put your own host, port, username and password in `gui/.env`. Nothing containing credentials is tracked by git.
 - Ensure `<database_name>` matches the schema you use on Railway (for this repo it is typically `railway`).
 
 ### 5) Compile once
@@ -118,25 +118,42 @@ mvn -f "gui/pom.xml" -DskipTests compile
 
 ---
 
-## Step-by-Step Prompt for GitHub Copilot (New Machine Setup)
-Copy this prompt into Copilot Chat on the new machine:
+## Setup summary
 
-```text
-Act as my Java setup assistant for this repository.
-I am in the project root for "Medical Certificate Management".
-Set up this machine so I can run the JavaFX app successfully in one go.
+Everything needed to get the app running on a fresh machine, in order:
 
-Requirements:
-1) Verify Java and Maven versions are compatible (Java 17+, Maven 3.9+).
-2) Ensure dependencies compile with Maven using gui/pom.xml.
-3) Configure gui/.env for Railway DB credentials.
-4) IMPORTANT: Refer to db_cloud_cred/Railway_cred.txt for Railway host, port, username, and password while preparing gui/.env.
-5) Use DB_URL format: jdbc:mysql://<host>:<port>/<database_name> (use the correct database name used by this project).
-6) Run compile and then run the app.
-7) If any error occurs, fix it and rerun until the app launches.
-8) Summarize exactly what was changed and what command should be run next time to start quickly.
+1. **Install** JDK 17+ and Maven 3.9+. Confirm with `java -version` and
+   `mvn -version`.
 
-Commands to use:
-- mvn -f "gui/pom.xml" -DskipTests compile
-- mvn -f "gui/pom.xml" javafx:run
-```
+2. **Create `gui/.env`** with your own database connection details:
+
+   ```env
+   DB_URL=jdbc:mysql://<host>:<port>/<database_name>
+   DB_USER=<username>
+   DB_PASSWORD=<password>
+   ```
+
+   `.env` is gitignored and must never be committed — `DatabaseConnection`
+   reads these at startup and fails fast with a clear message if any are
+   missing.
+
+3. **Load the schema** into that database, then the sample rows:
+
+   ```powershell
+   mysql -h <host> -P <port> -u <user> -p <database> < db/schema.sql
+   mysql -h <host> -P <port> -u <user> -p <database> < db/sample_data.sql
+   ```
+
+4. **Compile:**
+
+   ```powershell
+   mvn -f "gui/pom.xml" -DskipTests compile
+   ```
+
+5. **Run:**
+
+   ```powershell
+   mvn -f "gui/pom.xml" javafx:run
+   ```
+
+Once set up, step 5 alone starts the app.
