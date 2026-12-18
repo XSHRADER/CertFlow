@@ -13,9 +13,9 @@
     </padding>
 
     <Label text="Medical Certificate Management" styleClass="title-label"/>
-    <Label text="Choose your role to continue" styleClass="subtitle-label"/>
+    <Label text="Log in as" styleClass="subtitle-label"/>
 
-    <Button fx:id="doctorButton" text="I am a Doctor" onAction="#openDoctorLogin" prefWidth="230.0" prefHeight="40.0" styleClass="primary-button"/>
-    <Button text="I am a Patient" onAction="#openPatientLogin" prefWidth="230.0" prefHeight="40.0" styleClass="secondary-button"/>
-    <Button text="I am Admin" onAction="#openAdminDashboard" prefWidth="230.0" prefHeight="40.0" styleClass="secondary-button"/>
+    <Button fx:id="doctorButton" text="Doctor" onAction="#openDoctorLogin" prefWidth="230.0" prefHeight="40.0" styleClass="primary-button"/>
+    <Button text="Patient" onAction="#openPatientLogin" prefWidth="230.0" prefHeight="40.0" styleClass="secondary-button"/>
+    <Button text="Admin" onAction="#openAdminDashboard" prefWidth="230.0" prefHeight="40.0" styleClass="secondary-button"/>
 </VBox>
