@@ -27,7 +27,7 @@
         <Button text="Logout" onAction="#handleLogout" styleClass="secondary-button"/>
     </HBox>
 
-    <Label text="Add Doctor (Default password = 123)" styleClass="section-label"/>
+    <Label text="Add Doctor" styleClass="section-label"/>
     <GridPane hgap="10.0" vgap="8.0" styleClass="card-surface">
         <Label text="Doctor ID" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
         <TextField fx:id="doctorIdField" promptText="Next sequential doctor ID" editable="false" focusTraversable="false" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="0"/>

@@ -27,7 +27,7 @@ CREATE TABLE hospital (
 CREATE TABLE doctor (
     doctor_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     name VARCHAR(120) NOT NULL,
-    password VARCHAR(255) NOT NULL DEFAULT '123',
+    password VARCHAR(255) NOT NULL,
     specialization VARCHAR(120) NOT NULL,
     hospital_id BIGINT UNSIGNED NOT NULL,
     PRIMARY KEY (doctor_id),
@@ -42,7 +42,7 @@ CREATE TABLE doctor (
 CREATE TABLE patient (
     patient_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     name VARCHAR(120) NOT NULL,
-    password VARCHAR(255) NOT NULL DEFAULT '123',
+    password VARCHAR(255) NOT NULL,
     age TINYINT UNSIGNED NOT NULL,
     gender ENUM('Male','Female','Other') NOT NULL,
     created_by_doctor_id BIGINT UNSIGNED NULL,

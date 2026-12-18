@@ -5,6 +5,7 @@ import com.medicalcert.app.dao.PatientDAO;
 import com.medicalcert.app.model.Medical_Certificate;
 import com.medicalcert.app.model.Patient;
 import com.medicalcert.app.utils.AsyncExecutor;
+import com.medicalcert.app.utils.PasswordHasher;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXMLLoader;
@@ -79,7 +80,8 @@ public class DoctorDashboardController {
             patient.setName(name.trim());
             patient.setAge(age);
             patient.setGender(gender);
-            patient.setPassword("123");
+            String temporaryPassword = PasswordHasher.temporaryPassword();
+            patient.setPassword(temporaryPassword);
 
             CompletableFuture
                     .supplyAsync(() -> {
@@ -113,7 +115,7 @@ public class DoctorDashboardController {
                         }
 
                         showAlert(Alert.AlertType.INFORMATION, "Success",
-                                "Patient added successfully. Patient ID: " + result.newId + ". Default password: 123");
+                                "Patient added successfully. Patient ID: " + result.newId + ". Temporary password (shown only once): " + temporaryPassword);
                         clearPatientForm();
                         loadPatientContextAsync();
                     }));
