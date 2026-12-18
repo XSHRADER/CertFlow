@@ -1,5 +1,7 @@
 package com.medicalcert.app.controller;
 
+import com.medicalcert.app.utils.PasswordHasher;
+import io.github.cdimascio.dotenv.Dotenv;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
@@ -23,7 +25,14 @@ public class AdminLoginController {
             return;
         }
 
-        if (!"123".equals(password.trim())) {
+        String adminHash = Dotenv.configure().ignoreIfMalformed().ignoreIfMissing().load().get("ADMIN_PASSWORD_HASH");
+        if (adminHash == null || adminHash.isBlank()) {
+            showAlert(Alert.AlertType.ERROR, "Login Failed",
+                    "Admin login is not set up. Add ADMIN_PASSWORD_HASH to gui/.env (see README).");
+            return;
+        }
+
+        if (!PasswordHasher.verify(password, adminHash.trim())) {
             showAlert(Alert.AlertType.ERROR, "Login Failed", "Invalid admin password.");
             return;
         }
