@@ -1,5 +1,6 @@
 -- Seed data for Medical Certificate Management System
--- All sample doctor passwords are intentionally set to: 123
+-- Demo accounts only: every sample doctor and patient password is 123. The app hashes
+-- these on its next start (DatabaseInitializer), so no plain-text password stays stored.
 
 SET NAMES utf8mb4;
 SET time_zone = '+00:00';

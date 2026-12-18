@@ -29,7 +29,7 @@ public final class DatabaseInitializer {
                     CREATE TABLE IF NOT EXISTS doctor (
                         doctor_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
                         name VARCHAR(120) NOT NULL,
-                        password VARCHAR(255) NOT NULL DEFAULT '123',
+                        password VARCHAR(255) NOT NULL,
                         specialization VARCHAR(120) NOT NULL,
                         hospital_id BIGINT UNSIGNED NOT NULL,
                         PRIMARY KEY (doctor_id),
@@ -46,7 +46,7 @@ public final class DatabaseInitializer {
                     CREATE TABLE IF NOT EXISTS patient (
                         patient_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
                         name VARCHAR(120) NOT NULL,
-                        password VARCHAR(255) NOT NULL DEFAULT '123',
+                        password VARCHAR(255) NOT NULL,
                         age TINYINT UNSIGNED NOT NULL,
                         gender ENUM('Male','Female','Other') NOT NULL,
                         created_by_doctor_id BIGINT UNSIGNED NULL,
@@ -86,9 +86,9 @@ public final class DatabaseInitializer {
                     """);
 
                     ensureColumnExists(connection, "doctor", "password",
-                        "ALTER TABLE doctor ADD COLUMN password VARCHAR(255) NOT NULL DEFAULT '123' AFTER name");
+                        "ALTER TABLE doctor ADD COLUMN password VARCHAR(255) NOT NULL AFTER name");
                     ensureColumnExists(connection, "patient", "password",
-                        "ALTER TABLE patient ADD COLUMN password VARCHAR(255) NOT NULL DEFAULT '123' AFTER name");
+                        "ALTER TABLE patient ADD COLUMN password VARCHAR(255) NOT NULL AFTER name");
                     ensureColumnExists(connection, "patient", "created_by_doctor_id",
                         "ALTER TABLE patient ADD COLUMN created_by_doctor_id BIGINT UNSIGNED NULL, "
                             + "ADD KEY idx_patient_created_by_doctor (created_by_doctor_id), "
@@ -121,18 +121,13 @@ public final class DatabaseInitializer {
                         (3, 'Dr. Karan Iyer', '123', 'Cardiology', 2)
                         """);
             }
-        } else {
-            try (PreparedStatement statement = connection.prepareStatement("UPDATE doctor SET password = '123'")) {
-                statement.executeUpdate();
-            }
         }
+
+        hashPlainTextPasswords(connection, "doctor", "doctor_id");
+        hashPlainTextPasswords(connection, "patient", "patient_id");
 
         long patientCount = countRows(connection, "patient");
         if (patientCount > 0) {
-            try (PreparedStatement statement = connection.prepareStatement("UPDATE patient SET password = '123'")) {
-                statement.executeUpdate();
-            }
-
             try (PreparedStatement statement = connection.prepareStatement(
                     "UPDATE patient p "
                             + "JOIN ("
@@ -144,6 +139,22 @@ public final class DatabaseInitializer {
                             + "WHERE p.created_by_doctor_id IS NULL")) {
                 statement.executeUpdate();
             }
+        }
+    }
+
+    // Upgrades rows written before passwords were hashed (and the seed rows); a no-op once all are hashed.
+    private static void hashPlainTextPasswords(Connection connection, String table, String idColumn) throws SQLException {
+        try (Statement select = connection.createStatement();
+             ResultSet rows = select.executeQuery(
+                     "SELECT " + idColumn + ", password FROM " + table + " WHERE password NOT LIKE 'pbkdf2$%'");
+             PreparedStatement update = connection.prepareStatement(
+                     "UPDATE " + table + " SET password = ? WHERE " + idColumn + " = ?")) {
+            while (rows.next()) {
+                update.setString(1, PasswordHasher.hash(rows.getString("password")));
+                update.setLong(2, rows.getLong(idColumn));
+                update.addBatch();
+            }
+            update.executeBatch();
         }
     }
 

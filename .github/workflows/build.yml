@@ -21,12 +21,11 @@ jobs:
           distribution: temurin
           cache: maven
 
-      # Compile only. The app needs a MySQL instance and credentials from
-      # gui/.env at runtime, neither of which belongs in CI -- this proves the
-      # sources build, which is what a pull request can actually break.
-      - name: Compile
+      # Compile and run the unit tests. The app itself needs a MySQL instance
+      # and credentials from gui/.env, neither of which belongs in CI.
+      - name: Build and test
         working-directory: "Medical Certificate Management"
-        run: mvn -B -f gui/pom.xml -DskipTests compile
+        run: mvn -B -f gui/pom.xml test
 
       # Fails the build if credentials are ever committed again.
       - name: Check no credentials are tracked

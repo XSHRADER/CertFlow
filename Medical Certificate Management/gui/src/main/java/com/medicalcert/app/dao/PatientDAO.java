@@ -2,6 +2,7 @@ package com.medicalcert.app.dao;
 
 import com.medicalcert.app.model.Patient;
 import com.medicalcert.app.utils.DatabaseConnection;
+import com.medicalcert.app.utils.PasswordHasher;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -23,7 +24,7 @@ public class PatientDAO {
         "SELECT patient_id, name, password, age, gender, created_by_doctor_id FROM patient ORDER BY patient_id";
 
     private static final String AUTH_PATIENT_SQL =
-        "SELECT patient_id, name, password, age, gender, created_by_doctor_id FROM patient WHERE patient_id = ? AND password = ?";
+        "SELECT patient_id, name, password, age, gender, created_by_doctor_id FROM patient WHERE patient_id = ?";
 
     private static final String ASSIGN_DOCTOR_IF_MISSING_SQL =
         "UPDATE patient SET created_by_doctor_id = ? WHERE patient_id = ? AND created_by_doctor_id IS NULL";
@@ -46,7 +47,7 @@ public class PatientDAO {
 
             statement.setLong(1, patientId);
             statement.setString(2, patient.getName());
-            statement.setString(3, "123");
+            statement.setString(3, PasswordHasher.hash(patient.getPassword()));
             statement.setInt(4, patient.getAge());
             statement.setString(5, patient.getGender());
             statement.setLong(6, createdByDoctorId);
@@ -91,10 +92,9 @@ public class PatientDAO {
              PreparedStatement statement = connection.prepareStatement(AUTH_PATIENT_SQL)) {
 
             statement.setLong(1, patientId);
-            statement.setString(2, password);
 
             try (ResultSet resultSet = statement.executeQuery()) {
-                if (!resultSet.next()) {
+                if (!resultSet.next() || !PasswordHasher.verify(password, resultSet.getString("password"))) {
                     return null;
                 }
 

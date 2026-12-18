@@ -38,6 +38,25 @@ remote Railway instance where each new connection costs a round trip.
 **Off-thread queries.** `AsyncExecutor` keeps JDBC calls off the JavaFX
 application thread, so a slow network query doesn't freeze the window.
 
+## Security model
+
+- **Passwords are hashed**, never stored: salted PBKDF2-HMAC-SHA256 with 600,000
+  iterations, using only the JDK (`PasswordHasher`). Logins fetch the stored hash
+  and compare it in Java with a constant-time check, not with `WHERE password = ?`.
+  Any plain-text password left from older versions, or from the sample data, is
+  hashed when the app starts.
+- **No shared default password.** A doctor or patient created in the app gets a
+  random temporary password, shown once. The admin password exists only as a hash
+  in `gui/.env` (`ADMIN_PASSWORD_HASH`).
+- **Known limitation: this is a two-tier app.** Every copy connects straight to
+  MySQL with the credentials in `gui/.env`, so anyone holding a configured copy
+  can reach the database directly. Role checks are enforced by the UI, not by a
+  server. The fix is a third tier: a small API that alone holds the database
+  credentials, authenticates each request and checks the role on the server,
+  with the desktop app talking only to that API.
+- There is no "change password" screen yet, so accounts keep their temporary or
+  demo password.
+
 ## Running it
 
 Full setup instructions — installing the JDK and Maven, configuring database

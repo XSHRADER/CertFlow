@@ -3,6 +3,7 @@ package com.medicalcert.app.dao;
 import com.medicalcert.app.model.Doctor;
 import com.medicalcert.app.model.PatientDoctorRecord;
 import com.medicalcert.app.utils.DatabaseConnection;
+import com.medicalcert.app.utils.PasswordHasher;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -17,7 +18,7 @@ public class AdminDAO {
             "SELECT doctor_id, name, password, specialization, hospital_id FROM doctor ORDER BY doctor_id";
 
     private static final String INSERT_DOCTOR_SQL =
-            "INSERT INTO doctor (doctor_id, name, password, specialization, hospital_id) VALUES (?, ?, '123', ?, 1)";
+            "INSERT INTO doctor (doctor_id, name, password, specialization, hospital_id) VALUES (?, ?, ?, ?, 1)";
 
         private static final String NEXT_DOCTOR_ID_SQL =
             "SELECT COALESCE(MAX(doctor_id), 0) + 1 AS next_id FROM doctor";
@@ -54,13 +55,14 @@ public class AdminDAO {
         return doctors;
     }
 
-    public void addDoctor(long doctorId, String doctorName, String department) throws SQLException {
+    public void addDoctor(long doctorId, String doctorName, String department, String password) throws SQLException {
         try (Connection connection = DatabaseConnection.getInstance().getConnection();
              PreparedStatement statement = connection.prepareStatement(INSERT_DOCTOR_SQL)) {
 
             statement.setLong(1, doctorId);
             statement.setString(2, doctorName);
-            statement.setString(3, department);
+            statement.setString(3, PasswordHasher.hash(password));
+            statement.setString(4, department);
             statement.executeUpdate();
         }
     }

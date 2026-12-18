@@ -4,6 +4,7 @@ import com.medicalcert.app.dao.AdminDAO;
 import com.medicalcert.app.model.Doctor;
 import com.medicalcert.app.model.PatientDoctorRecord;
 import com.medicalcert.app.utils.AsyncExecutor;
+import com.medicalcert.app.utils.PasswordHasher;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
@@ -106,6 +107,7 @@ public class AdminDashboardController {
             }
 
             long doctorId = Long.parseLong(idText.trim());
+            String temporaryPassword = PasswordHasher.temporaryPassword();
 
             CompletableFuture
                     .supplyAsync(() -> {
@@ -115,7 +117,7 @@ public class AdminDashboardController {
                                 return AddDoctorResult.invalid(expectedDoctorId);
                             }
 
-                            adminDAO.addDoctor(doctorId, name.trim(), department.trim());
+                            adminDAO.addDoctor(doctorId, name.trim(), department.trim(), temporaryPassword);
                             return AddDoctorResult.success();
                         } catch (SQLException exception) {
                             throw new RuntimeException(exception);
@@ -138,7 +140,7 @@ public class AdminDashboardController {
                             return;
                         }
 
-                        showAlert(Alert.AlertType.INFORMATION, "Success", "Doctor added successfully. Password is set to 123.");
+                        showAlert(Alert.AlertType.INFORMATION, "Success", "Doctor added successfully. Temporary password (shown only once): " + temporaryPassword);
                         doctorNameField.clear();
                         departmentField.clear();
                         refreshAllData();
