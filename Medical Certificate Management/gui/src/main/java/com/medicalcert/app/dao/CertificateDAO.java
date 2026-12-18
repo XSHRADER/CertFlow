@@ -2,7 +2,6 @@ package com.medicalcert.app.dao;
 
 import com.medicalcert.app.model.CertificateRecord;
 import com.medicalcert.app.model.Medical_Certificate;
-import com.medicalcert.app.model.Patient;
 import com.medicalcert.app.utils.DatabaseConnection;
 
 import java.sql.Connection;
@@ -10,15 +9,11 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 public class CertificateDAO {
-
-    private static final String INSERT_PATIENT_SQL =
-        "INSERT INTO patient (name, password, age, gender) VALUES (?, ?, ?, ?)";
 
     private static final String INSERT_CERTIFICATE_SQL =
             "INSERT INTO medical_certificate (patient_id, doctor_id, issue_date, diagnosis, leave_days) "
@@ -33,31 +28,6 @@ public class CertificateDAO {
             + "WHERE mc.patient_id = ? "
             + "ORDER BY mc.issue_date DESC, mc.certificate_id DESC";
 
-    public int createPatient(Patient patient) {
-        try (Connection connection = DatabaseConnection.getInstance().getConnection();
-             PreparedStatement statement = connection.prepareStatement(INSERT_PATIENT_SQL, Statement.RETURN_GENERATED_KEYS)) {
-
-            statement.setString(1, patient.getName());
-        statement.setString(2, "123");
-        statement.setInt(3, patient.getAge());
-        statement.setString(4, patient.getGender());
-
-            int rows = statement.executeUpdate();
-            if (rows == 0) {
-                return -1;
-            }
-
-            try (ResultSet keys = statement.getGeneratedKeys()) {
-                if (keys.next()) {
-                    return keys.getInt(1);
-                }
-            }
-            return -1;
-        } catch (SQLException exception) {
-            System.err.println("Error while creating patient: " + exception.getMessage());
-            return -1;
-        }
-    }
 
     public boolean issueCertificate(Medical_Certificate cert) {
         try (Connection connection = DatabaseConnection.getInstance().getConnection();
