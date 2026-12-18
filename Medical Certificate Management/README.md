@@ -51,6 +51,7 @@ Put values in this format:
 DB_URL=jdbc:mysql://<host>:<port>/<database_name>
 DB_USER=<username>
 DB_PASSWORD=<password>
+ADMIN_PASSWORD_HASH=<hash, see "Admin login" below>
 ```
 
 Important:
@@ -71,23 +72,25 @@ mvn -f "gui/pom.xml" javafx:run
 ```
 
 ### 7) First run behavior
-On startup, the app initializes required tables and seeds defaults (if missing). This helps avoid manual DB setup errors.
+On startup, the app initializes required tables and seeds defaults (if missing). It also hashes any
+password still stored as plain text, such as the sample rows, so none stays readable in the database.
 
-## Default Test Credentials
-All role passwords are hardcoded as:
+## Logging in
 
-`123`
-
-### Doctor login
-- Use Doctor ID from the Doctors table
-- Password: `123`
-
-### Patient login
-- Use Patient ID from the Patients table
-- Password: `123`
+### Doctor and patient login
+- Use the Doctor ID or Patient ID from its table.
+- Sample accounts (from `db/sample_data.sql` or the startup seed) use the demo password `123`.
+- A doctor or patient added in the app gets a random temporary password, shown once in the confirmation message.
 
 ### Admin login
-- Password: `123`
+The admin password is not stored in the code or the database. Only its hash goes in `gui/.env`:
+
+```powershell
+mvn -f "gui/pom.xml" compile
+java -cp gui/target/classes com.medicalcert.app.utils.PasswordHasher "your-admin-password"
+```
+
+Put the printed line in `gui/.env` as `ADMIN_PASSWORD_HASH=...`. Without it, admin login is refused.
 
 ## Optional: Apply SQL scripts manually
 If needed, run in Railway SQL editor:
