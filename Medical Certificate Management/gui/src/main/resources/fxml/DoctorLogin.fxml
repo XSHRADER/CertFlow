@@ -17,7 +17,7 @@
 
     <Label text="Doctor Login" styleClass="title-label"/>
     <TextField fx:id="doctorIdField" promptText="Doctor ID" maxWidth="320.0" styleClass="form-field"/>
-    <PasswordField fx:id="passwordField" promptText="Password (123)" maxWidth="320.0" styleClass="form-field"/>
+    <PasswordField fx:id="passwordField" promptText="Password" maxWidth="320.0" styleClass="form-field"/>
 
     <HBox alignment="CENTER" spacing="10.0">
         <Button text="Back" onAction="#goBack" prefWidth="130.0" styleClass="secondary-button"/>
